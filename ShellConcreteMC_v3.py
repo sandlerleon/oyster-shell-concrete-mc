@@ -641,7 +641,7 @@ def fig_carbon(path, n=3000):
         e = opc if r == 0 else evaluate("A", d, dict(path="P1", r=r, d_um=30.0), ref=opc); v = 100 * (e["E_gate"] / opc["E_gate"] - 1)
         med.append(np.median(v)); lo.append(np.percentile(v, 10)); hi.append(np.percentile(v, 90))
     axs[1].plot(100 * rs, med, "-o", color=C_P1); axs[1].fill_between(100 * rs, lo, hi, color=C_P1, alpha=0.15); axs[1].axhline(-80, color="#c8553d", ls="--", lw=1)
-    axs[1].text(2, -77, "claimed 80% reduction", color="#c8553d", fontsize=7); axs[1].set_xlabel("Shell replacement of cement (%)"); axs[1].set_ylabel("Embodied-carbon change vs OPC (%)")
+    axs[1].text(2, -77, "C1: hypothetical 80% reduction", color="#c8553d", fontsize=7); axs[1].set_xlabel("Shell replacement of cement (%)"); axs[1].set_ylabel("Embodied-carbon change vs OPC (%)")
     fig.tight_layout(); fig.savefig(path); plt.close(fig)
 
 
