@@ -2,7 +2,7 @@
 
 Leon Sandler, Independent Researcher (Northbrook, Illinois, USA) - sandler.leon@gmail.com - ORCID 0009-0007-4584-808X
 
-Code, tests, results and manuscript for *"A Coupled Chemo-Mechanical and Life-Cycle Framework for Oyster-Shell-Derived Cementitious Materials in Aggressive Infrastructure Environments"*, prepared for **Construction and Building Materials** (Elsevier). Current version: 1.2.3. Version 1.2.3 changes only the manuscript files: the language-edited text was merged selectively (see `manuscript/README_MANUSCRIPT.md`) and the keyword list was reduced to six; no code, result or figure changed.
+Code, tests, results and manuscript for *"Consistency Testing of the Claimed Carbon and Durability Advantage of Oyster-Shell Concrete: Filler Strength Efficiency as the Binding Constraint"*, under revision at **Cambridge Materials: Circularity** (manuscript CMO-2026-0020; versions up to 1.2.3 were prepared for Construction and Building Materials under the title *"A Coupled Chemo-Mechanical and Life-Cycle Framework for Oyster-Shell-Derived Cementitious Materials in Aggressive Infrastructure Environments"*). Current version: 1.3.0. Version 1.3.0 adds the analyses of the first revision: the break-even shell haul distance and the restricted mean service life and censoring at the 100-year horizon (`run_r1_extras.py` -> `shell_cal/r1_extras.json`), a Sobol analysis of the strength-matched carbon change (`run_r1_sobol_matched.py` -> `shell_cal/r1_sobol_A_matched.json`) and Supplementary Figure S1 (`make_fig_r1_breakeven.py`); the revised manuscript and Supplementary Material are in `manuscript/cambridge_R1/`. No earlier result file changed.
 
 Archived on Zenodo: software doi:[10.5281/zenodo.23867048](https://doi.org/10.5281/zenodo.23867048) (all versions), manuscript preprint doi:[10.5281/zenodo.23867044](https://doi.org/10.5281/zenodo.23867044) (all versions).
 Companion paper (allocation of shell between reef restoration, concrete and disposal; Journal of Cleaner Production): [https://github.com/sandlerleon/oyster-shell-allocation-mc](https://github.com/sandlerleon/oyster-shell-allocation-mc), doi:[10.5281/zenodo.23867050](https://doi.org/10.5281/zenodo.23867050).
@@ -38,6 +38,7 @@ python ShellConcreteMC_v2.py --verify
 python calibrate_abbas.py && python kf0_prediction.py && python validate_independent.py
 python run_stage1_cal.py && python run_sobol_cal.py A 2048 && python run_sobol_cal.py B 2048 && python run_sobol_cal.py C 2048 && python run_extras_cal.py && python run_figs_cal.py
 python run_blend_cal.py && python run_alt_cal.py && python make_fig_calibration.py shell_out && python make_fig_validation.py shell_cal
+python run_r1_extras.py && python run_r1_sobol_matched.py && python make_fig_r1_breakeven.py   # revision R1 analyses (seeds 21 and 11)
 python build_manuscript.py --compare   # rebuilds the manuscript (needs Node.js) and compares every paragraph and table cell with the shipped one
 python -m pytest tests
 ```
